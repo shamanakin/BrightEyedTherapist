@@ -96,7 +96,7 @@ User cancel uses Stripe **cancel at period end** — `status` stays `active` unt
 
 ## Infrastructure & ops (non-user-facing)
 
-- **SSH deploy access** configured for agents/Mac: `~/.ssh/id_ed25519_bet`, `Host bet-dreamhost` → `pdx1-shared-a3-02.dreamhost.com` (use server hostname, not bare domain — Cloudflare blocks port 22 on `brighteyedtherapist.com`).
+- **SSH deploy access** configured for agents/Mac: `~/.ssh/id_ed25519_bet`, `Host bet-dreamhost` → `<DREAMHOST_SSH_HOST>` (use server hostname, not bare domain — Cloudflare blocks port 22 on `brighteyedtherapist.com`).
 - **BEOS workspace** updated so agents can run production diff/deploy via `sshpass` + vault credentials when needed.
 - Deploy method used today: `scp` / `rsync` to `~/brighteyedtherapist.com/`.
 
