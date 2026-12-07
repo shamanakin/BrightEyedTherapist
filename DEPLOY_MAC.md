@@ -6,8 +6,8 @@ This document describes how to deploy BrightEyedTherapist from the local product
 
 | Item | Value |
 |------|--------|
-| **SSH/SCP host** | `pdx1-shared-a3-02.dreamhost.com` |
-| **SSH user** | `shamanakin` |
+| **SSH/SCP host** | `<DREAMHOST_SSH_HOST>` |
+| **SSH user** | `<DREAMHOST_USER>` |
 | **Remote site root** | `~/brighteyedtherapist.com/` |
 | **PHP error log** | `~/brighteyedtherapist.com/api/logs/php-errors.log` |
 
@@ -42,37 +42,37 @@ Run these from the BET project root.
 ### Upload one root file
 
 ```bash
-scp "index.html" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp "index.html" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ### Upload one JavaScript file
 
 ```bash
-scp "auth.js" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp "auth.js" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ### Upload one API file
 
 ```bash
-scp "api/auth/logout.php" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/api/auth/
+scp "api/auth/logout.php" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/api/auth/
 ```
 
 ### Upload multiple root files
 
 ```bash
-scp "index.html" "privacy.html" "terms.html" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp "index.html" "privacy.html" "terms.html" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ### Upload multiple API files
 
 ```bash
-scp "api/utils.php" "api/emdr/create_session.php" "api/emdr/end_session.php" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/api/emdr/
+scp "api/utils.php" "api/emdr/create_session.php" "api/emdr/end_session.php" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/api/emdr/
 ```
 
 ### Upload a dotfile explicitly
 
 ```bash
-scp ".htaccess" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp ".htaccess" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ## Full deploy
@@ -80,14 +80,14 @@ scp ".htaccess" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist
 Use this only when many files changed.
 
 ```bash
-scp -r "api" "assets" "games" "admin" *.html *.css *.js shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp -r "api" "assets" "games" "admin" *.html *.css *.js <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 Then upload dotfiles separately if needed:
 
 ```bash
-scp ".htaccess" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
-scp ".gitignore" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp ".htaccess" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
+scp ".gitignore" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ## Server-only steps
@@ -98,7 +98,7 @@ scp ".gitignore" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapis
 ### Install Composer dependencies
 
 ```bash
-ssh shamanakin@pdx1-shared-a3-02.dreamhost.com "cd ~/brighteyedtherapist.com && composer install --no-dev --optimize-autoloader"
+ssh <DREAMHOST_USER>@<DREAMHOST_SSH_HOST> "cd ~/brighteyedtherapist.com && composer install --no-dev --optimize-autoloader"
 ```
 
 ## Verification
@@ -112,7 +112,7 @@ open "https://brighteyedtherapist.com/api/health.php"
 ### Tail PHP logs
 
 ```bash
-ssh shamanakin@pdx1-shared-a3-02.dreamhost.com "tail -50 ~/brighteyedtherapist.com/api/logs/php-errors.log"
+ssh <DREAMHOST_USER>@<DREAMHOST_SSH_HOST> "tail -50 ~/brighteyedtherapist.com/api/logs/php-errors.log"
 ```
 
 ### Manual smoke checks
@@ -127,7 +127,7 @@ ssh shamanakin@pdx1-shared-a3-02.dreamhost.com "tail -50 ~/brighteyedtherapist.c
 ## SFTP fallback
 
 ```bash
-sftp shamanakin@pdx1-shared-a3-02.dreamhost.com
+sftp <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>
 ```
 
 ## Troubleshooting

@@ -6,8 +6,8 @@ This document describes how to deploy BrightEyedTherapist from the local product
 
 | Item | Value |
 |------|--------|
-| **SSH/SCP host** | `pdx1-shared-a3-02.dreamhost.com` |
-| **SSH user** | `shamanakin` |
+| **SSH/SCP host** | `<DREAMHOST_SSH_HOST>` |
+| **SSH user** | `<DREAMHOST_USER>` |
 | **Remote site root** | `~/brighteyedtherapist.com/` |
 | **PHP error log** | `~/brighteyedtherapist.com/api/logs/php-errors.log` |
 
@@ -18,7 +18,7 @@ Credentials are not stored in this repo. Use the credentials vault.
 - PowerShell
 - OpenSSH available (`ssh`, `scp`)
 - Optional: WinSCP for alternate workflows
-- SSH password available from the vault
+- An SSH key authorized on the DreamHost account (preferred), or the interactive password prompt when `ssh` or `scp` asks
 
 ## Safety rules
 
@@ -28,24 +28,31 @@ Credentials are not stored in this repo. Use the credentials vault.
 4. Do not rename `api/config.server.example.php` on the server.
 5. If Composer dependencies changed, run `composer install` on the server after upload.
 
-## Windows SSH_ASKPASS helper
+## SSH key login (preferred)
 
-If non-interactive deploys are needed:
+Use a key so deploys never need a password in a file or a command.
 
-1. Create a small batch file outside the repo, for example `C:\development\ssh_pass.bat`:
-
-```batch
-@echo off
-echo YOUR_SSH_PASSWORD
-```
-
-2. Before running `scp` or `ssh`, set:
+1. If you do not already have a key, create one (press Enter for the default path; set a passphrase if you want):
 
 ```powershell
-$env:SSH_ASKPASS = "C:\development\ssh_pass.bat"
-$env:SSH_ASKPASS_REQUIRE = "force"
-$env:DISPLAY = "dummy"
+ssh-keygen -t ed25519
 ```
+
+2. Authorize the public key on the server, either:
+   - Paste the contents of your `.pub` file into the DreamHost panel (SSH Keys). This is the easiest option on Windows.
+   - Or, from a machine that has `ssh-copy-id`:
+
+```powershell
+ssh-copy-id <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>
+```
+
+3. Connect as usual:
+
+```powershell
+ssh <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>
+```
+
+If a key is not set up yet, run `ssh` or `scp` and type the password at the interactive prompt. Do not put the password in a file, a variable, or an `echo` / `SSH_ASKPASS` helper.
 
 ## Standard deployment flow
 
@@ -62,37 +69,37 @@ Run these from the BET project root.
 ### Upload one root file
 
 ```powershell
-scp -o StrictHostKeyChecking=no ".\index.html" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp -o StrictHostKeyChecking=no ".\index.html" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ### Upload one JavaScript file
 
 ```powershell
-scp -o StrictHostKeyChecking=no ".\auth.js" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp -o StrictHostKeyChecking=no ".\auth.js" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ### Upload one API file
 
 ```powershell
-scp -o StrictHostKeyChecking=no ".\api\auth\logout.php" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/api/auth/
+scp -o StrictHostKeyChecking=no ".\api\auth\logout.php" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/api/auth/
 ```
 
 ### Upload multiple root files
 
 ```powershell
-scp -o StrictHostKeyChecking=no ".\index.html", ".\privacy.html", ".\terms.html" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp -o StrictHostKeyChecking=no ".\index.html", ".\privacy.html", ".\terms.html" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ### Upload multiple API files
 
 ```powershell
-scp -o StrictHostKeyChecking=no ".\api\utils.php", ".\api\emdr\create_session.php", ".\api\emdr\end_session.php" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/api/emdr/
+scp -o StrictHostKeyChecking=no ".\api\utils.php", ".\api\emdr\create_session.php", ".\api\emdr\end_session.php" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/api/emdr/
 ```
 
 ### Upload a dotfile explicitly
 
 ```powershell
-scp -o StrictHostKeyChecking=no ".\.htaccess" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp -o StrictHostKeyChecking=no ".\.htaccess" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ## Full deploy
@@ -100,14 +107,14 @@ scp -o StrictHostKeyChecking=no ".\.htaccess" shamanakin@pdx1-shared-a3-02.dream
 Use this only when many files changed.
 
 ```powershell
-scp -o StrictHostKeyChecking=no -r .\api, .\assets, .\games, .\admin, *.html, *.css, *.js shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp -o StrictHostKeyChecking=no -r .\api, .\assets, .\games, .\admin, *.html, *.css, *.js <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 Then upload dotfiles separately if needed:
 
 ```powershell
-scp -o StrictHostKeyChecking=no ".\.htaccess" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
-scp -o StrictHostKeyChecking=no ".\.gitignore" shamanakin@pdx1-shared-a3-02.dreamhost.com:~/brighteyedtherapist.com/
+scp -o StrictHostKeyChecking=no ".\.htaccess" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
+scp -o StrictHostKeyChecking=no ".\.gitignore" <DREAMHOST_USER>@<DREAMHOST_SSH_HOST>:~/brighteyedtherapist.com/
 ```
 
 ## Server-only steps
@@ -118,7 +125,7 @@ scp -o StrictHostKeyChecking=no ".\.gitignore" shamanakin@pdx1-shared-a3-02.drea
 ### Install Composer dependencies
 
 ```powershell
-ssh shamanakin@pdx1-shared-a3-02.dreamhost.com "cd ~/brighteyedtherapist.com && composer install --no-dev --optimize-autoloader"
+ssh <DREAMHOST_USER>@<DREAMHOST_SSH_HOST> "cd ~/brighteyedtherapist.com && composer install --no-dev --optimize-autoloader"
 ```
 
 ## Verification
@@ -134,7 +141,7 @@ https://brighteyedtherapist.com/api/health.php
 ### Tail PHP logs
 
 ```powershell
-ssh shamanakin@pdx1-shared-a3-02.dreamhost.com "tail -50 ~/brighteyedtherapist.com/api/logs/php-errors.log"
+ssh <DREAMHOST_USER>@<DREAMHOST_SSH_HOST> "tail -50 ~/brighteyedtherapist.com/api/logs/php-errors.log"
 ```
 
 ### Manual smoke checks
@@ -154,7 +161,7 @@ If preferred, use WinSCP interactively with the same host and credentials. Exist
 
 | Issue | What to check |
 |-------|----------------|
-| `Permission denied` | Verify SSH user, password, and remote host |
+| `Permission denied` | Verify SSH user, key or interactive prompt, and remote host |
 | Timeout or reset | Retry once, then check DreamHost status |
 | Stale assets | Purge Cloudflare cache and hard refresh |
 | PHP errors after deploy | Tail the PHP log immediately |

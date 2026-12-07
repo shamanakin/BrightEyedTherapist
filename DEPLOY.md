@@ -11,8 +11,8 @@ Use the OS-specific guides for actual deployment commands:
 
 | Item | Value |
 |------|--------|
-| **SSH/SCP host** | `pdx1-shared-a3-02.dreamhost.com` |
-| **SSH user** | `shamanakin` |
+| **SSH/SCP host** | `<DREAMHOST_SSH_HOST>` |
+| **SSH user** | `<DREAMHOST_USER>` |
 | **Remote site root** | `~/brighteyedtherapist.com/` |
 | **PHP error log** | `~/brighteyedtherapist.com/api/logs/php-errors.log` |
 
